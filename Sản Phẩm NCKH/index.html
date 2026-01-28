@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>TBI Rehabilitation AI Demo</title>
+</head>
+
+<body>
+
+    <h2>AI hỗ trợ vật lý trị liệu cho bệnh nhân TBI</h2>
+
+    <form method="post">
+        <label>GCS (3–15):</label><br>
+        <input type="number" name="gcs" min="3" max="15" required><br><br>
+
+        <label>FIM (18–126):</label><br>
+        <input type="number" name="fim" min="18" max="126" required><br><br>
+
+        <button type="submit">Dự đoán</button>
+    </form>
+
+    {% if result %}
+    <hr>
+    <h3>Kết quả dự đoán:</h3>
+    <b>{{ result }}</b>
+
+    <h4>Gợi ý bài tập vật lý trị liệu:</h4>
+    <ul>
+        {% for ex in exercises %}
+        <li>{{ ex }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+</body>
+
+</html>
